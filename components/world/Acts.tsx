@@ -46,7 +46,7 @@ function Banner({ index, pool }: { index: number; pool: THREE.Texture }) {
   useFrame(() => {
     // the aisle lights row by row, nearest first, and stays lit while the camera walks through it
     const on = lit(STOP_SERVICES - 0.8 + row * 0.14, STOP_SERVICES + 0.9);
-    face.current?.color.setScalar(0.16 + 0.92 * on + env.flood * 0.2);
+    face.current?.color.setScalar(0.4 + 0.68 * on + env.flood * 0.2);
     strip.current?.color.copy(glow).multiplyScalar(0.08 + 3.4 * on);
     if (floor.current) floor.current.opacity = 0.42 * on;
   });
@@ -60,7 +60,7 @@ function Banner({ index, pool }: { index: number; pool: THREE.Texture }) {
       {/* backing slab and frame */}
       <mesh position={[0, BANNER_LIFT + BANNER_H / 2, -0.05]}>
         <boxGeometry args={[BANNER_W + 0.1, BANNER_H + 0.1, 0.08]} />
-        <meshStandardMaterial color="#120F1E" metalness={0.85} roughness={0.32} />
+        <meshStandardMaterial color="#2A2148" emissive="#1A1530" emissiveIntensity={0.6} metalness={0.7} roughness={0.38} />
       </mesh>
       <mesh position={[0, top + 0.07, -0.02]}>
         <boxGeometry args={[BANNER_W + 0.1, 0.035, 0.12]} />

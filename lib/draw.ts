@@ -121,7 +121,8 @@ export const SCREEN = {
 const BANNER: Record<string, string> = {
   'nuixora-customer': 'Your next step',
   'nuixora-caregiver': 'Book a caregiver',
-  zymoro: 'Book a service',
+  niha: 'Order, shop, control',
+  'homoeopathy-clinic': 'Book a consultation',
 };
 
 export function drawScreen(ctx: CanvasRenderingContext2D, p: Project, wire: boolean) {
@@ -264,21 +265,31 @@ export function drawLabel(text: string, opts: { color?: string; bg?: string; siz
 }
 
 /** A square tool tile: short mark plus name, on dark glass. Own design, not product logos. */
-export function drawTool(mark: string, name: string, color: string) {
+/** A tool tile for the monolith: the product's logo on a dark tile, with its name. */
+export function drawTool(name: string, logo: { path: string; hex: string; dark: boolean } | null) {
   const s = 512;
   const c = makeCanvas(s, s);
   const ctx = c.getContext('2d')!;
   fillRR(ctx, 0, 0, s, s, 96, 'rgba(16,18,30,0.92)');
   strokeRR(ctx, 3, 3, s - 6, s - 6, 94, 'rgba(255,255,255,0.14)', 3);
-  fillRR(ctx, 56, 56, 180, 180, 48, color);
-  ctx.fillStyle = '#fff';
-  ctx.font = `700 84px ${fontFamily('display')}`;
-  ctx.textAlign = 'center';
-  ctx.fillText(mark, 146, 176);
+  fillRR(ctx, 56, 56, 180, 180, 48, 'rgba(255,255,255,0.06)');
+  if (logo) {
+    ctx.save();
+    ctx.translate(86, 86);
+    ctx.scale(120 / 24, 120 / 24);
+    ctx.fillStyle = logo.dark ? palette.paper : logo.hex;
+    ctx.fill(new Path2D(logo.path));
+    ctx.restore();
+  } else {
+    ctx.fillStyle = palette.paper;
+    ctx.font = `700 84px ${fontFamily('display')}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(name.slice(0, 2), 146, 176);
+  }
   ctx.textAlign = 'left';
   ctx.fillStyle = palette.paper;
   ctx.font = `600 62px ${fontFamily('body')}`;
-  ctx.fillText(name, 56, 390);
+  words(ctx, name, 56, 360, s - 112, 66);
   return c;
 }
 
@@ -378,13 +389,13 @@ export function drawService(title: string, body: string, index: number) {
   const c = makeCanvas(w, h);
   const ctx = c.getContext('2d')!;
   const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, '#1B1433');
-  g.addColorStop(1, '#0B0815');
+  g.addColorStop(0, '#2D2256');
+  g.addColorStop(1, '#17122C');
   fillRR(ctx, 0, 0, w, h, 26, '#0B0815');
   ctx.fillStyle = g;
   rr(ctx, 0, 0, w, h, 26);
   ctx.fill();
-  strokeRR(ctx, 6, 6, w - 12, h - 12, 22, 'rgba(185,164,255,0.35)', 2);
+  strokeRR(ctx, 6, 6, w - 12, h - 12, 22, 'rgba(185,164,255,0.55)', 2);
   glyph(ctx, index, 64, 90, 120);
   ctx.fillStyle = palette.paper;
   ctx.font = `800 76px ${fontFamily('display')}`;

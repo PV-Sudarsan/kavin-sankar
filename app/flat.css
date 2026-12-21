@@ -202,8 +202,10 @@ html[data-mode='flat'] #work .project:has(.preview.mobile) {
   justify-content: flex-end;
   gap: 2rem;
 }
-html[data-mode='flat'] #work .project:has(.preview.mobile) .h-project {
+/* long titles such as "Workforce Management System" must fit beside the preview */
+html[data-mode='flat'] #work .project .h-project {
   font-size: var(--step-3);
+  overflow-wrap: break-word;
 }
 html[data-mode='flat'] .tilt {
   position: relative;
@@ -262,6 +264,9 @@ html[data-mode='flat'] .steps {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3rem clamp(1.5rem, 3vw, 3rem);
   margin-top: 3.5rem;
+}
+html[data-mode='flat'] .services {
+  gap: clamp(1rem, 1.6vw, 1.5rem);
 }
 html[data-mode='flat'] .services h3,
 html[data-mode='flat'] .steps h3 {

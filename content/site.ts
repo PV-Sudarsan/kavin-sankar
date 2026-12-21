@@ -22,7 +22,7 @@ export interface Project {
   /** External link (Dribbble, Behance, live site). Empty = the button is hidden. */
   href: string;
   hrefLabel: string;
-  /** Path under /public, e.g. "/work/zymoro.webp". Empty = generated preview. */
+  /** Path under /public, e.g. "/work/niha/cover.webp". Empty = generated preview. */
   thumbnail: string;
   /**
    * The case study, shown when a visitor opens the project. Leave it empty and the
@@ -129,12 +129,12 @@ export const site = {
     heading: 'What I bring to the table',
     intro: 'From defining the problem to refining the smallest interaction, I consider what people need and what the business wants to achieve.',
     items: [
-      { title: 'Product design', body: 'I turn business challenges and user insights into product experiences, from early concepts to interfaces ready for development.' },
-      { title: 'Research and strategy', body: 'I study how people work, where they struggle and what alternatives they use. Those observations help me decide which problems to tackle first.' },
-      { title: 'Web and mobile experiences', body: 'I design responsive interfaces with clear navigation and consistent behaviour across devices.' },
-      { title: 'Interaction and motion', body: 'I use transitions and feedback to show what changed, confirm an action or guide attention to the next step.' },
-      { title: 'Design systems', body: 'I create reusable components and guidelines that help designers and developers make consistent decisions as a product grows.' },
-      { title: 'AI-assisted design', body: 'I use AI to organise research, explore alternative approaches and prototype ideas, then review the results against the project’s goals.' },
+      { title: 'Product design', icon: 'layers', body: 'I turn business challenges and user insights into product experiences, from early concepts to interfaces ready for development.' },
+      { title: 'Research and strategy', icon: 'search', body: 'I study how people work, where they struggle and what alternatives they use. Those observations help me decide which problems to tackle first.' },
+      { title: 'Web and mobile experiences', icon: 'devices', body: 'I design responsive interfaces with clear navigation and consistent behaviour across devices.' },
+      { title: 'Interaction and motion', icon: 'motion', body: 'I use transitions and feedback to show what changed, confirm an action or guide attention to the next step.' },
+      { title: 'Design systems', icon: 'system', body: 'I create reusable components and guidelines that help designers and developers make consistent decisions as a product grows.' },
+      { title: 'AI-assisted design', icon: 'spark', body: 'I use AI to organise research, explore alternative approaches and prototype ideas, then review the results against the project’s goals.' },
     ],
     belief: 'I believe the measure of good design is how little effort it takes to understand.',
   },
@@ -172,7 +172,7 @@ export const site = {
     confirmation: 'You’re all set. Thanks for reaching out. I’ve received your message and look forward to learning more about your ideas.',
   },
 
-  worksIntro: 'From booking roadside assistance to managing a workforce, these projects explore how design helps people make decisions and get things done.',
+  worksIntro: 'From booking a doctor’s consultation to managing a workforce, these projects explore how design helps people make decisions and get things done.',
 
   // TODO(kavin): links. Each project's `href` is empty until you add its Dribbble, Behance or live URL.
   projects: [
@@ -237,16 +237,24 @@ export const site = {
       palette: { bg: '#F5F3EE', primary: '#1F3A68', accent: '#C9A24A', ink: '#121A2B' },
     },
     {
-      slug: 'ibook-my-sports',
-      title: 'IBook My Sports',
-      tags: ['Sports technology', 'Web experience'],
-      headline: 'Making it easier to get in the game.',
-      summary: 'Players can discover local venues, reserve a court or turf and connect with others who want to play.',
-      kind: 'web',
+      // TODO(kavin): drafted from the Doctors and Patient screens. Check the name, tags and wording.
+      slug: 'homoeopathy-clinic',
+      title: 'Homoeopathy Clinic',
+      tags: ['Healthcare', 'Mobile experience'],
+      headline: 'Bringing the clinic home.',
+      summary: 'Two connected apps: patients book appointments, pay and consult a doctor by video, while doctors manage their day, patient records, reports and medicine orders.',
+      kind: 'mobile',
+      tool: 'Figma',
       href: '',
       hrefLabel: 'View the project',
-      thumbnail: '', // TODO(kavin)
-      palette: { bg: '#F1F8EF', primary: '#2E9E4F', accent: '#FF7A2F', ink: '#13261A' },
+      thumbnail: '/work/homoeopathy-clinic/cover.webp',
+      gallery: [
+        '/work/homoeopathy-clinic/patient.webp',
+        '/work/homoeopathy-clinic/doctor-dashboard.webp',
+        '/work/homoeopathy-clinic/doctor-appointments.webp',
+        '/work/homoeopathy-clinic/doctor-report.webp',
+      ],
+      palette: { bg: '#F4F8FC', primary: '#0B4A82', accent: '#5DA9E9', ink: '#10243A' },
     },
     {
       slug: 'brainbric',
@@ -258,21 +266,24 @@ export const site = {
       tool: 'Figma',
       href: 'https://dribbble.com/shots/26381929-Brainbric-Innovative-Tech-Solutions-Website',
       hrefLabel: 'View on Dribbble',
-      thumbnail: '', // TODO(kavin)
+      thumbnail: '/work/brainbric/cover.webp',
+      gallery: ['/work/brainbric/home.webp', '/work/brainbric/about.webp', '/work/brainbric/team.webp'],
       palette: { bg: '#0E1430', primary: '#4F7BFF', accent: '#7CF2D2', ink: '#F4F6FF' },
     },
     {
-      slug: 'zymoro',
-      title: 'Zymoro',
-      tags: ['Mobile experience', 'Automotive'],
-      headline: 'Reimagining vehicle ownership.',
-      summary: 'Drivers can book routine maintenance, find a mechanic or request roadside assistance from the same app.',
+      // TODO(kavin): drafted from the Niha screens. Check the name, tags and wording, and add the link.
+      slug: 'niha',
+      title: 'Niha',
+      tags: ['Mobile experience', 'Lifestyle'],
+      headline: 'One app for the everyday.',
+      summary: 'People shop deals, order food and control the lights, fans and devices at home from a single app, with a chat assistant that takes commands like “Turn on the light.”',
       kind: 'mobile',
       tool: 'Figma',
-      href: 'https://dribbble.com/shots/26381888-Zymoro-Modern-Automobile-Service-App-Landing-Page',
-      hrefLabel: 'View on Dribbble',
-      thumbnail: '', // TODO(kavin)
-      palette: { bg: '#F2F4F3', primary: '#E63946', accent: '#1D3557', ink: '#111418' },
+      href: '',
+      hrefLabel: 'View the project',
+      thumbnail: '/work/niha/cover.webp',
+      gallery: ['/work/niha/shopping.webp', '/work/niha/smart-home.webp'],
+      palette: { bg: '#F3F6FC', primary: '#1565D8', accent: '#FFB400', ink: '#0F1A2E' },
     },
   ] satisfies Project[],
 

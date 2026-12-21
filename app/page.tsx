@@ -5,6 +5,8 @@ import { ProjectPreview } from '@/components/sections/ProjectPreview';
 import { Lines } from '@/components/sections/Lines';
 import { CaseLink } from '@/components/sections/CaseLink';
 import { ContactForm } from '@/components/sections/ContactForm';
+import { toolLogo } from '@/lib/toolIcons';
+import { ServiceIcon } from '@/components/sections/ServiceIcon';
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 // the cut-out's real proportions, so the image reserves its space before it loads
@@ -108,6 +110,7 @@ export default function Home() {
                       .filter((t) => t.group === g.id)
                       .map((t) => (
                         <li key={t.name} title={t.use}>
+                          <ToolMark name={t.name} />
                           {t.name}
                         </li>
                       ))}
@@ -127,6 +130,9 @@ export default function Home() {
             <ul className="services">
               {services.items.map((s) => (
                 <li key={s.title}>
+                  <span className="service-badge">
+                    <ServiceIcon name={s.icon} />
+                  </span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
                 </li>
@@ -294,5 +300,15 @@ export default function Home() {
         </section>
       </main>
     </>
+  );
+}
+
+function ToolMark({ name }: { name: string }) {
+  const l = toolLogo(name);
+  if (!l) return null;
+  return (
+    <svg className="tool-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d={l.path} fill={l.dark ? 'currentColor' : l.hex} />
+    </svg>
   );
 }

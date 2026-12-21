@@ -5,6 +5,7 @@ import { MeshTransmissionMaterial, RoundedBox, SpotLight } from '@react-three/dr
 import * as THREE from 'three';
 import { site } from '@/content/site';
 import { drawTool, makeCanvas, palette } from '@/lib/draw';
+import { toolLogo } from '@/lib/toolIcons';
 import { FLOOR_Y, MONOLITH, MONOLITH_POS } from '@/lib/layout';
 import { ease, env, near, smooth, useCanvasTexture } from './shared';
 
@@ -36,25 +37,8 @@ function useCoreTexture() {
   }, []);
 }
 
-// Two-letter marks on tinted tiles, not the products' logos.
-const TOOL_STYLE: Record<string, { mark: string; color: string }> = {
-  Figma: { mark: 'Fi', color: '#2A2A33' },
-  FigJam: { mark: 'Fj', color: '#5B2BB5' },
-  Framer: { mark: 'Fr', color: '#1B1B2E' },
-  'Adobe Photoshop': { mark: 'Ps', color: '#1F4FA8' },
-  'Adobe Illustrator': { mark: 'Ai', color: '#9A5A00' },
-  'Adobe Premiere Pro': { mark: 'Pr', color: '#4B2A9A' },
-  ChatGPT: { mark: 'Gp', color: '#0E6F58' },
-  Claude: { mark: 'Cl', color: '#7A4A33' },
-  Gemini: { mark: 'Ge', color: '#2F55B5' },
-  'Google AI Studio': { mark: 'As', color: '#24407E' },
-  'Figma Make': { mark: 'Fm', color: '#6A2BB8' },
-  'Claude Code': { mark: 'Cc', color: '#5A3A2A' },
-};
-
 function ToolTile({ name, index, total }: { name: string; index: number; total: number }) {
-  const s = TOOL_STYLE[name] ?? { mark: name.slice(0, 2), color: '#2A2A33' };
-  const tex = useCanvasTexture(() => drawTool(s.mark, name, s.color), [name]);
+  const tex = useCanvasTexture(() => drawTool(name, toolLogo(name)), [name]);
   const ref = useRef<THREE.Mesh>(null);
   const camera = useThree((st) => st.camera);
   useFrame((state) => {

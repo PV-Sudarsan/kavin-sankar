@@ -15,6 +15,8 @@
   --muted: #a49cc0;
   --rule: rgb(var(--paper-rgb) / 0.14);
   --panel: rgb(var(--ink-rgb) / 0.72);
+  --card: #1a1530;
+  --card-edge: rgb(var(--glow-rgb) / 0.2);
   --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
   --step--1: 0.875rem;
@@ -353,6 +355,9 @@ html.is-entered .hero [data-reveal] > :not(.split) {
   margin: 1.75rem 0 0;
 }
 .chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--rule);
@@ -796,6 +801,8 @@ html[data-theme='light']:has(main.article) {
   --muted: #5d5675;
   --rule: rgb(26 19 48 / 0.16);
   --panel: rgb(255 255 255 / 0.62);
+  --card: rgb(255 255 255 / 0.78);
+  --card-edge: rgb(var(--glow-rgb) / 0.18);
   color-scheme: light;
 }
 html[data-theme='light'][data-mode='flat'] body {
@@ -1273,6 +1280,9 @@ html[data-mode='flat'] .letterbox {
   color: var(--muted);
   margin: 2rem 0 0.75rem;
 }
+.tool-mark {
+  flex: none;
+}
 .mini + .chips {
   margin-top: 0;
 }
@@ -1353,8 +1363,38 @@ html[data-mode='flat'] .letterbox {
   gap: 1.5rem 2rem;
 }
 .services li {
-  border-top: 1px solid var(--rule);
-  padding-top: 1rem;
+  position: relative;
+  padding: 1.5rem 1.5rem 1.6rem;
+  border: 1px solid var(--card-edge);
+  border-radius: 18px;
+  background:
+    radial-gradient(18rem 10rem at 0% 0%, rgb(var(--glow-rgb) / 0.12), transparent 70%),
+    var(--card);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -28px rgb(0 0 0 / 0.6);
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.services li:hover {
+  border-color: rgb(var(--glow-rgb) / 0.5);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 22px 50px -26px rgb(var(--glow-rgb) / 0.45);
+  transform: translateY(-2px);
+}
+.service-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.1rem;
+  border-radius: 12px;
+  color: var(--glow);
+  background: rgb(var(--glow-rgb) / 0.12);
+  border: 1px solid rgb(var(--glow-rgb) / 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .services li,
+  .services li:hover {
+    transition: none;
+    transform: none;
+  }
 }
 .services h3 {
   font-size: var(--step-0);
