@@ -49,5 +49,5 @@ export function Torch() {
     l.intensity = 90 * live.current;
   });
 
-  return <spotLight ref={light} color="#FFD7AE" angle={0.16} penumbra={0.85} distance={60} decay={1.4} intensity={0} />;
+  return <spotLight ref={light} color="#E0D6FF" angle={0.16} penumbra={0.85} distance={60} decay={1.4} intensity={0} />;
 }

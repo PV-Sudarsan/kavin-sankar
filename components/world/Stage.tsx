@@ -18,7 +18,7 @@ export function Stage({ full, rich }: { full: boolean; rich: boolean }) {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, FLOOR_Y, HALL_MID]}>
         <planeGeometry args={[80, HALL_LEN]} />
         {/* glossy and slightly see-through: mirrored copies of the lit objects sit beneath it */}
-        <meshStandardMaterial color="#090A11" roughness={0.22} metalness={0.55} transparent opacity={full ? 0.84 : 0.88} />
+        <meshStandardMaterial color="#0B0914" roughness={0.22} metalness={0.55} transparent opacity={full ? 0.84 : 0.88} />
       </mesh>
       <Runway />
       <GroundFog y={FLOOR_Y} width={60} length={HALL_LEN} z={HALL_MID} layers={rich ? 2 : 1} />
@@ -28,14 +28,14 @@ export function Stage({ full, rich }: { full: boolean; rich: boolean }) {
         position={[0, FLOOR_Y + 4.5, HALL_MID]}
         size={full ? 2.2 : 3}
         opacity={0.5}
-        color="#FFD9B0"
+        color="#E2D8FF"
       />
       {/* reflections for glass and metal, built from light panels, nothing downloaded */}
       <Environment resolution={256} frames={1} environmentIntensity={0.55}>
-        <Lightformer form="rect" intensity={3} color="#FFB36B" position={[-6, 4, 4]} scale={[4, 10, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={2.4} color="#6F8BFF" position={[7, 3, -4]} scale={[3, 9, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={3} color="#B9A4FF" position={[-6, 4, 4]} scale={[4, 10, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={2.4} color="#7B5CFF" position={[7, 3, -4]} scale={[3, 9, 1]} target={[0, 0, 0]} />
         <Lightformer form="ring" intensity={1.6} color="#FFFFFF" position={[0, 8, 0]} scale={4} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={0.6} color="#AFC0FF" position={[0, -3, 8]} scale={[12, 2, 1]} />
+        <Lightformer form="rect" intensity={0.6} color="#C2B4FF" position={[0, -3, 8]} scale={[12, 2, 1]} />
       </Environment>
     </>
   );
@@ -47,7 +47,7 @@ function Runway() {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const mat = useRef<THREE.MeshBasicMaterial>(null);
   const tmp = useMemo(() => new THREE.Object3D(), []);
-  const base = useMemo(() => new THREE.Color('#FFB36B').multiplyScalar(2.6), []);
+  const base = useMemo(() => new THREE.Color('#B9A4FF').multiplyScalar(2.6), []);
   const color = useMemo(() => new THREE.Color(), []);
 
   useLayoutEffect(() => {

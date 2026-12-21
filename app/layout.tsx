@@ -14,14 +14,13 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   openGraph: { title: `${site.name}, ${site.role}`, description: site.description, type: 'website', url: '/' },
   twitter: { card: 'summary_large_image', title: `${site.name}, ${site.role}`, description: site.description },
-  icons: { icon: '/icon.svg' },
 };
 
-export const viewport: Viewport = { themeColor: '#05060B', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0E0B1A', width: 'device-width', initialScale: 1 };
 
-// Runs before first paint: marks JS as on and applies the saved flat-view theme (light unless the visitor chose dark).
+// Runs before first paint: marks JS as on and applies the saved flat-view theme (dark unless the visitor chose light).
 const THEME_BOOT =
-  "document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('ks-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}";
+  "document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('ks-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}";
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -34,7 +33,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-mode="pending" data-theme="light" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+    <html lang="en" data-mode="pending" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>

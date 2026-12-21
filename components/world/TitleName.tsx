@@ -34,7 +34,7 @@ void main() {
   vec2 p = (vUv - uPointer) * vec2(uAspect, 1.0);
   float torch = exp(-dot(p, p) * 1.6) * uTorch;
   float top = mix(0.22, 0.98, vUv.y * vUv.y);
-  vec3 col = vec3(1.0, 0.94, 0.86) * (top + torch * 0.75) + vec3(1.0, 0.62, 0.3) * (hot * 2.4 + torch * 0.25);
+  vec3 col = vec3(0.95, 0.93, 1.0) * (top + torch * 0.75) + vec3(0.62, 0.48, 1.0) * (hot * 2.4 + torch * 0.25);
   // the reflection fades as it runs away from the floor line
   float fade = mix(1.0, (1.0 - vUv.y) * (1.0 - vUv.y) * 0.6, uMirror);
   float a = t.a * max(shown, hot) * uOpacity * fade;

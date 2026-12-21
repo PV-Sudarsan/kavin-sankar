@@ -7,7 +7,7 @@ import { BlendFunction, ToneMappingMode } from 'postprocessing';
 import * as THREE from 'three';
 import { site } from '@/content/site';
 import { useStore } from '@/lib/store';
-import { PROJECT_STOP_START, projectPos, STOP_EXPERIENCE } from '@/lib/layout';
+import { PROJECT_STOP_START, projectPos, STOP_EXPERIENCE, STOP_PROCESS, STOP_SERVICES } from '@/lib/layout';
 import { CameraRig } from './CameraRig';
 import { Stage } from './Stage';
 import { HeroLights, Monolith } from './Monolith';
@@ -18,8 +18,9 @@ import { TitleName } from './TitleName';
 import { Torch } from './Torch';
 import { Architecture } from './Architecture';
 import { Flood } from './Flood';
+import { ProcessStairs, ServicesAisle } from './Acts';
 
-const BG = '#05060B';
+const BG = '#08060F';
 const CA_OFFSET = new THREE.Vector2(0.0007, 0.0005);
 
 function Effects({ full, rich }: { full: boolean; rich: boolean }) {
@@ -97,12 +98,18 @@ export default function Experience() {
           <TitleName />
         </StopGroup>
         <HeroLights full={full} />
+        <StopGroup stop={STOP_SERVICES} range={1.8}>
+          <ServicesAisle />
+        </StopGroup>
         <Torch />
         {/* lights are never hidden (that would recompile shaders mid-scroll); they dim instead */}
         <GalleryLights count={site.projects.length} firstStop={PROJECT_STOP_START} />
         {site.projects.map((p, i) => (
           <Installation key={p.slug} project={p} stop={PROJECT_STOP_START + i} position={projectPos(i)} full={full} />
         ))}
+        <StopGroup stop={STOP_PROCESS} range={1.8}>
+          <ProcessStairs />
+        </StopGroup>
         <StopGroup stop={STOP_EXPERIENCE} range={1.8}>
           <ExperienceChapter />
         </StopGroup>

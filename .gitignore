@@ -4,3 +4,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# raw source material (photo, PDF, logo master); processed copies live in public/ and app/
+assest/

@@ -27,10 +27,12 @@ let act = 0;
 const CHORDS = [
   [55.0, 110.0, 164.81, 220.0, 261.63], // I    the studio: Am
   [43.65, 87.31, 130.81, 174.61, 261.63], // II   the designer: Fmaj7 shape
-  [49.0, 98.0, 146.83, 196.0, 246.94], // III  the work: G
-  [41.2, 82.41, 123.47, 164.81, 246.94], // IV   the path: Em
-  [43.65, 87.31, 130.81, 220.0, 329.63], // V    the notes: Fmaj9 colour
-  [65.41, 130.81, 196.0, 261.63, 329.63], // VI   the invitation: C, home
+  [36.71, 73.42, 110.0, 174.61, 220.0], // III  the craft: Dm7
+  [49.0, 98.0, 146.83, 196.0, 246.94], // IV   the work: G
+  [43.65, 87.31, 130.81, 196.0, 293.66], // V    the method: Fadd9, lifting
+  [41.2, 82.41, 123.47, 164.81, 246.94], // VI   the path: Em
+  [43.65, 87.31, 130.81, 220.0, 329.63], // VII  the ideas: Fmaj9 colour
+  [65.41, 130.81, 196.0, 261.63, 329.63], // VIII the invitation: C, home
 ];
 
 function ensure() {

@@ -2,7 +2,8 @@
 import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { PROJECT_STOP_START, shots, STOP_CONTACT, STOP_COUNT, STOP_EXPERIENCE } from '@/lib/layout';
+import { site } from '@/content/site';
+import { PROJECT_STOP_START, shots, STOP_CONTACT, STOP_COUNT, STOP_PROCESS } from '@/lib/layout';
 import { scrollState, useStore } from '@/lib/store';
 import { ease, env, near, screens, smooth } from './shared';
 import { setMix } from '@/lib/audio';
@@ -29,7 +30,7 @@ export function CameraRig() {
       const next = list[i + 1];
       if (!next) return;
       const mid = new THREE.Vector3(...k.pos).add(new THREE.Vector3(...next.pos)).multiplyScalar(0.5);
-      const gallery = i >= PROJECT_STOP_START - 1 && i + 1 <= STOP_EXPERIENCE;
+      const gallery = i >= PROJECT_STOP_START - 1 && i + 1 <= STOP_PROCESS;
       if (gallery) {
         mid.x *= 0.2;
         mid.z += 8;
@@ -110,7 +111,7 @@ export function CameraRig() {
 
     // sound: the nearest screen hums from its side of the hall
     const pi = Math.round(env.t) - PROJECT_STOP_START;
-    const onScreen = pi >= 0 && pi < STOP_EXPERIENCE - PROJECT_STOP_START;
+    const onScreen = pi >= 0 && pi < site.projects.length;
     setMix(onScreen ? (pi % 2 ? 0.7 : -0.7) : 0, onScreen ? near(pi + PROJECT_STOP_START, 1.2) : 0, env.flood);
 
     // the haze thins for the closing wide shot so the whole hall reads

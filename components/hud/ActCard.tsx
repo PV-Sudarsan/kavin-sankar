@@ -2,16 +2,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '@/lib/store';
 import { setAct } from '@/lib/audio';
-import { PROJECT_STOP_START, STOP_CONTACT, STOP_EXPERIENCE, STOP_WRITING } from '@/lib/layout';
+import { PROJECT_STOP_START, STOP_ABOUT, STOP_CONTACT, STOP_EXPERIENCE, STOP_PROCESS, STOP_SERVICES, STOP_WRITING } from '@/lib/layout';
 
 // The film's acts, in order. The hero is act I and opens with the title, so it gets no card.
 const acts = [
   { n: 'I', title: 'The studio', from: 0 },
-  { n: 'II', title: 'The designer', from: 1 },
-  { n: 'III', title: 'The work', from: PROJECT_STOP_START },
-  { n: 'IV', title: 'The path', from: STOP_EXPERIENCE },
-  { n: 'V', title: 'The notes', from: STOP_WRITING },
-  { n: 'VI', title: 'The invitation', from: STOP_CONTACT },
+  { n: 'II', title: 'The designer', from: STOP_ABOUT },
+  { n: 'III', title: 'The craft', from: STOP_SERVICES },
+  { n: 'IV', title: 'The work', from: PROJECT_STOP_START },
+  { n: 'V', title: 'The method', from: STOP_PROCESS },
+  { n: 'VI', title: 'The path', from: STOP_EXPERIENCE },
+  { n: 'VII', title: 'The ideas', from: STOP_WRITING },
+  { n: 'VIII', title: 'The invitation', from: STOP_CONTACT },
 ];
 
 function actAt(stop: number) {

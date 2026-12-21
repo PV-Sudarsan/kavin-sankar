@@ -37,7 +37,7 @@ const fragment = /* glsl */ `
  * Drive it through `uniforms.uOpacity`.
  */
 export const Beam = forwardRef<THREE.ShaderMaterial, { from: [number, number, number]; to: [number, number, number]; radius: number; color?: string }>(
-  function Beam({ from, to, radius, color = '#FFC896' }, ref) {
+  function Beam({ from, to, radius, color = '#D6C8FF' }, ref) {
     const { quat, length } = useMemo(() => {
       const a = new THREE.Vector3(...from);
       const b = new THREE.Vector3(...to);

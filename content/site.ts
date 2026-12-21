@@ -11,9 +11,15 @@ export type ProjectKind = 'web' | 'mobile';
 export interface Project {
   slug: string;
   title: string;
-  type: string;
+  /** Category tags from the portfolio copy, most important first. The first is used as the project type. */
+  tags: string[];
+  /** The one-line promise, e.g. "Bringing clarity to workforce operations." */
+  headline: string;
+  summary: string;
   kind: ProjectKind;
-  tool: string;
+  /** Design tool, shown only when set. */
+  tool?: string;
+  /** External link (Dribbble, Behance, live site). Empty = the button is hidden. */
   href: string;
   hrefLabel: string;
   /** Path under /public, e.g. "/work/zymoro.webp". Empty = generated preview. */
@@ -47,55 +53,207 @@ export interface Post {
   sections: { heading: string; body: string[] }[];
 }
 
+/** An article topic from the portfolio copy. With no `href` it is listed as coming soon. */
+export interface Idea {
+  title: string;
+  tags: string[];
+  summary: string;
+  href?: string;
+}
+
 export const site = {
   name: 'Kavin Sankar',
   firstName: 'Kavin',
-  role: 'UI/UX designer',
+  role: 'Product designer',
+  location: 'India',
   url: 'https://kavinsankar.design', // TODO(kavin): your real domain, used for SEO tags
+  tagline: 'Clarity in complexity. Purpose in every interaction.',
   description:
-    'As a UI/UX designer, I create digital experiences that are visually appealing, easy to use, and intuitive.',
-  bio: 'Passionate about creating intuitive and engaging user experiences. Specialize in transforming ideas into beautifully crafted products.',
+    'I design digital products that balance human needs, business ambitions and visual precision, creating experiences that feel effortless to use.',
+  /** Cut-out portrait under /public. */
+  portrait: '/kavin.webp',
+  portraitAlt: 'Kavin Sankar, smiling, in a white shirt',
 
-  // TODO(kavin): the old site said "1+ years" while listing internships from
-  // Jun 2024. Update the number if you want it to match your timeline.
+  profile: {
+    line: 'Designing at the intersection of human behaviour, technology and business.',
+    availability: 'Available for new opportunities.',
+  },
+
+  about: {
+    heading: 'The person behind the pixels',
+    subheading: 'Curious by nature. Intentional by design.',
+    body: [
+      'I’m Kavin Sankar, a Product Designer based in India. I’m fascinated by how people interact with technology and what makes an unfamiliar product feel easy to use.',
+      'My work spans mobile apps, enterprise platforms and websites. I enjoy questioning assumptions and finding simpler ways for people to accomplish their goals.',
+      'I also explore motion and AI to test ideas and refine the details of an interaction.',
+    ],
+  },
+
+  // TODO(kavin): "1+ years" next to internships since Jun 2024. Update it if you want it to match your timeline.
   stats: [
-    { value: '1+', label: 'years of experience' },
-    { value: '8+', label: 'projects completed' },
-    { value: '2+', label: 'clients' },
+    { value: '1+', label: 'years in design' },
+    { value: '8+', label: 'projects delivered' },
   ],
-  skills: ['Dynamic animation', 'Motion design'],
+  /** The scrolling band under the hero. */
+  disciplines: ['Product strategy', 'Product design', 'Visual design', 'Motion design', 'UI design', 'UX design', 'Logo design'],
+  skills: [
+    'Product thinking',
+    'User research',
+    'UX strategy',
+    'UI design',
+    'Information architecture',
+    'Interaction design',
+    'Motion design',
+    'Prototyping',
+    'Design systems',
+    'Usability testing',
+    'Accessibility',
+    'AI-assisted design',
+  ],
   tools: [
-    { name: 'Figma', use: 'UI/UX design' },
-    { name: 'Adobe XD', use: 'UI design' },
-    { name: 'Photoshop', use: 'Poster design' },
-    { name: 'Illustrator', use: 'Illustration' },
-    { name: 'ChatGPT', use: 'AI assistant' },
+    { name: 'Figma', use: 'Interface design, prototypes and design systems', group: 'design' },
+    { name: 'FigJam', use: 'Research, workshops and user flows', group: 'design' },
+    { name: 'Framer', use: 'Interactive websites', group: 'design' },
+    { name: 'Adobe Photoshop', use: 'Image editing and compositing', group: 'design' },
+    { name: 'Adobe Illustrator', use: 'Vector graphics and visual assets', group: 'design' },
+    { name: 'Adobe Premiere Pro', use: 'Video editing and visual storytelling', group: 'design' },
+    { name: 'ChatGPT', use: 'Research and creative exploration', group: 'ai' },
+    { name: 'Claude', use: 'Product analysis and prototyping', group: 'ai' },
+    { name: 'Gemini', use: 'Multimodal research and ideation', group: 'ai' },
+    { name: 'Google AI Studio', use: 'AI product prototypes', group: 'ai' },
+    { name: 'Figma Make', use: 'Functional interface prototypes', group: 'ai' },
+    { name: 'Claude Code', use: 'AI-assisted development', group: 'ai' },
+  ] as { name: string; use: string; group: 'design' | 'ai' }[],
+
+  services: {
+    heading: 'What I bring to the table',
+    intro: 'From defining the problem to refining the smallest interaction, I consider what people need and what the business wants to achieve.',
+    items: [
+      { title: 'Product design', body: 'I turn business challenges and user insights into product experiences, from early concepts to interfaces ready for development.' },
+      { title: 'Research and strategy', body: 'I study how people work, where they struggle and what alternatives they use. Those observations help me decide which problems to tackle first.' },
+      { title: 'Web and mobile experiences', body: 'I design responsive interfaces with clear navigation and consistent behaviour across devices.' },
+      { title: 'Interaction and motion', body: 'I use transitions and feedback to show what changed, confirm an action or guide attention to the next step.' },
+      { title: 'Design systems', body: 'I create reusable components and guidelines that help designers and developers make consistent decisions as a product grows.' },
+      { title: 'AI-assisted design', body: 'I use AI to organise research, explore alternative approaches and prototype ideas, then review the results against the project’s goals.' },
+    ],
+    belief: 'I believe the measure of good design is how little effort it takes to understand.',
+  },
+
+  process: {
+    heading: 'How I think and create',
+    intro: 'Every project is different. I adapt my process to the challenge, the people involved and what we still need to learn.',
+    steps: [
+      { title: 'Understand', line: 'Start with the right questions.', body: 'I explore the business context, identify the audience and uncover the challenges worth solving.' },
+      { title: 'Define', line: 'Create clarity from complexity.', body: 'I turn observations into priorities and map the steps people take to reach their goals.' },
+      { title: 'Explore', line: 'Make room for possibilities.', body: 'I compare different approaches through sketches, user flows, wireframes and early prototypes.' },
+      { title: 'Craft', line: 'Bring intention to every detail.', body: 'I shape the visual language, interaction patterns and components that make the product feel consistent.' },
+      { title: 'Validate', line: 'Learn through real interactions.', body: 'I observe where people hesitate, gather feedback and refine the design.' },
+      { title: 'Deliver', line: 'Carry the vision into development.', body: 'I prepare specifications, collaborate with developers and review the working product against the intended experience.' },
+    ],
+  },
+
+  expertise: [
+    { title: 'Product and strategy', body: 'Product thinking, user research, competitive analysis, problem definition and usability testing.' },
+    { title: 'Experience design', body: 'UX design, information architecture, journey mapping, wireframing, prototyping and interaction design.' },
+    { title: 'Visual design and motion', body: 'UI design, visual hierarchy, typography, colour, motion design and micro-interactions.' },
+    { title: 'Systems and technology', body: 'Design systems, component architecture, responsive design, accessibility and AI-assisted workflows.' },
   ],
 
   contact: {
-    email: '', // TODO(kavin): e.g. "hello@yourdomain.com". Hidden until set.
+    heading: 'Good work starts with a conversation.',
+    body: 'Whether you’re building something new, improving an existing product or looking for a designer to join your team, I’d love to hear what you have in mind.',
+    availability: 'Open to freelance projects, creative collaborations and full-time opportunities.',
+    email: '', // TODO(kavin): e.g. "hello@yourdomain.com". The contact form and email link stay off until set.
     linkedin: '', // TODO(kavin)
     dribbble: 'https://dribbble.com/', // TODO(kavin): your Dribbble profile URL
     behance: 'https://www.behance.net/', // TODO(kavin): your Behance profile URL
     resume: '', // TODO(kavin): "/kavin-sankar-resume.pdf" after adding it to /public
+    /** Shown once a form service is connected. With email only, the form opens the visitor's email app instead. */
+    confirmation: 'You’re all set. Thanks for reaching out. I’ve received your message and look forward to learning more about your ideas.',
   },
 
+  worksIntro: 'From booking roadside assistance to managing a workforce, these projects explore how design helps people make decisions and get things done.',
+
+  // TODO(kavin): links. Each project's `href` is empty until you add its Dribbble, Behance or live URL.
   projects: [
     {
-      slug: 'course-platform',
-      title: 'E-Commerce & Online Course Platform',
-      type: 'Website design',
+      slug: 'workforce',
+      title: 'Workforce Management System',
+      tags: ['Enterprise UX', 'SaaS dashboard'],
+      headline: 'Bringing clarity to workforce operations.',
+      summary: 'HR teams can review staffing across sites, check attendance and manage payroll in one place.',
       kind: 'web',
-      tool: 'Figma',
-      href: 'https://dribbble.com/shots/26490848-E-Commerce-Online-Course-Platform-Design',
-      hrefLabel: 'View on Dribbble',
+      href: '',
+      hrefLabel: 'View the project',
       thumbnail: '', // TODO(kavin)
-      palette: { bg: '#FFF7EC', primary: '#FF7A1A', accent: '#2B2D42', ink: '#1E1E24' },
+      palette: { bg: '#F4F6FB', primary: '#3A5BD9', accent: '#18B48C', ink: '#141A2E' },
+    },
+    {
+      slug: 'nuixora-customer',
+      title: 'Nuixora Customer Application Design',
+      tags: ['Mobile UX', 'Interaction design'],
+      headline: 'Making the next step clear.',
+      summary: 'I mapped user flows and designed wireframes and screens to help people navigate the app and see what to do next.',
+      kind: 'mobile',
+      href: '',
+      hrefLabel: 'View the project',
+      thumbnail: '', // TODO(kavin)
+      palette: { bg: '#F6F0FC', primary: '#761EAD', accent: '#E9A23B', ink: '#1E1030' },
+    },
+    {
+      slug: 'nuixora-caregiver',
+      title: 'Nuixora Caregiver Booking Mobile App',
+      tags: ['Healthcare UX', 'Mobile booking'],
+      headline: 'Making care easier to arrange.',
+      summary: 'People can find a caregiver, schedule appointments, manage bookings and pay in one app.',
+      kind: 'mobile',
+      href: '',
+      hrefLabel: 'View the project',
+      thumbnail: '', // TODO(kavin)
+      palette: { bg: '#FBF1F6', primary: '#9B3FC8', accent: '#3CB4A0', ink: '#2A1530' },
+    },
+    {
+      slug: 'genetics-meditech',
+      title: 'Genetics Meditech',
+      tags: ['Healthcare', 'Product discovery'],
+      headline: 'Building confidence through clear product information.',
+      summary: 'Healthcare professionals can explore hygiene and infection-control products and enquire about the right options for their workplace.',
+      kind: 'web',
+      href: '',
+      hrefLabel: 'View the project',
+      thumbnail: '', // TODO(kavin)
+      palette: { bg: '#EEF8F8', primary: '#0F8C95', accent: '#3E6FD8', ink: '#0F2A2E' },
+    },
+    {
+      slug: 'fs-traders',
+      title: 'FS Traders',
+      tags: ['B2B', 'International trade'],
+      headline: 'Connecting businesses across borders.',
+      summary: 'The website helps buyers explore products, understand the company’s trading services and start a supplier conversation.',
+      kind: 'web',
+      href: '',
+      hrefLabel: 'View the project',
+      thumbnail: '', // TODO(kavin)
+      palette: { bg: '#F5F3EE', primary: '#1F3A68', accent: '#C9A24A', ink: '#121A2B' },
+    },
+    {
+      slug: 'ibook-my-sports',
+      title: 'IBook My Sports',
+      tags: ['Sports technology', 'Web experience'],
+      headline: 'Making it easier to get in the game.',
+      summary: 'Players can discover local venues, reserve a court or turf and connect with others who want to play.',
+      kind: 'web',
+      href: '',
+      hrefLabel: 'View the project',
+      thumbnail: '', // TODO(kavin)
+      palette: { bg: '#F1F8EF', primary: '#2E9E4F', accent: '#FF7A2F', ink: '#13261A' },
     },
     {
       slug: 'brainbric',
       title: 'Brainbric Innovations',
-      type: 'Website design',
+      tags: ['Corporate website', 'Responsive design'],
+      headline: 'Translating a business vision into a digital identity.',
+      summary: 'The website gives prospective clients a clear overview of services and helps candidates explore the team and open roles.',
       kind: 'web',
       tool: 'Figma',
       href: 'https://dribbble.com/shots/26381929-Brainbric-Innovative-Tech-Solutions-Website',
@@ -106,77 +264,56 @@ export const site = {
     {
       slug: 'zymoro',
       title: 'Zymoro',
-      type: 'Automobile service app landing page',
-      kind: 'web',
+      tags: ['Mobile experience', 'Automotive'],
+      headline: 'Reimagining vehicle ownership.',
+      summary: 'Drivers can book routine maintenance, find a mechanic or request roadside assistance from the same app.',
+      kind: 'mobile',
       tool: 'Figma',
       href: 'https://dribbble.com/shots/26381888-Zymoro-Modern-Automobile-Service-App-Landing-Page',
       hrefLabel: 'View on Dribbble',
       thumbnail: '', // TODO(kavin)
       palette: { bg: '#F2F4F3', primary: '#E63946', accent: '#1D3557', ink: '#111418' },
     },
-    {
-      slug: 'niha',
-      title: 'Niha Shopping',
-      type: 'Mobile app design',
-      kind: 'mobile',
-      tool: 'Figma',
-      // TODO(kavin): this URL is a smart-home automation project, not Niha
-      // Shopping. Replace it with the right Behance link.
-      href: 'https://www.behance.net/gallery/219541659/Smart-home-automation-app',
-      hrefLabel: 'View on Behance',
-      thumbnail: '', // TODO(kavin)
-      palette: { bg: '#FDF1F4', primary: '#D63F78', accent: '#FFC857', ink: '#2A1520' },
-    },
-    {
-      slug: 'abc-health',
-      title: 'ABC Health Care',
-      type: 'Mobile app design',
-      kind: 'mobile',
-      tool: 'Figma',
-      href: 'https://www.behance.net/gallery/219542547/Health-Care-App',
-      hrefLabel: 'View on Behance',
-      thumbnail: '', // TODO(kavin)
-      palette: { bg: '#EEF8F6', primary: '#14A38B', accent: '#5B8DEF', ink: '#10302B' },
-    },
-    {
-      slug: 'data-center',
-      title: 'Staff Data Center App',
-      type: 'Mobile app design',
-      kind: 'mobile',
-      tool: 'Figma',
-      href: 'https://dribbble.com/shots/26381940-Staff-Data-Center-App',
-      hrefLabel: 'View on Dribbble',
-      thumbnail: '', // TODO(kavin)
-      palette: { bg: '#F3F1FF', primary: '#6246EA', accent: '#2CB67D', ink: '#1A1530' },
-    },
   ] satisfies Project[],
 
-  // TODO(kavin): both Brainbric entries overlap with each other on the old
-  // site's wording. Check the dates and summaries.
+  // Oldest first, so the timeline and the plinths in the hall read left to right in time.
   experience: [
     {
       company: 'Sri Ethiraja Technologies',
       href: 'https://sriethirajatechnologies.com/',
       role: 'UI designer intern',
       period: 'Jun 2024 to Jul 2024',
-      summary: 'Designed wireframes, prototypes and interactive layouts.',
+      summary: 'I created wireframes and interactive prototypes, developing a foundation in visual hierarchy, usability and collaborative design.',
     },
     {
-      company: 'Brainbric Innovations Pvt Ltd',
+      company: 'Brainbric Innovations Pvt. Ltd.',
       href: 'https://www.brainbric.com/',
-      role: 'Design intern',
+      role: 'UI/UX designer intern',
       period: 'Dec 2024 to Aug 2025',
-      summary: 'Created a range of designs across client projects and grew my craft considerably.',
+      summary: 'I translated business requirements into user flows, interactive prototypes and responsive layouts for websites and applications.',
     },
     {
-      company: 'Brainbric Innovations Pvt Ltd',
+      company: 'Brainbric Innovations Pvt. Ltd.',
       href: 'https://www.brainbric.com/',
-      role: 'UI/UX design intern',
+      role: 'Product designer',
       period: 'Jan 2026 to present',
       summary:
-        'Design application and dashboard interfaces, improving usability, layout structure and visual consistency.',
+        'I design mobile apps, websites and enterprise dashboards. My work includes simplifying operational workflows, developing consistent interface patterns and translating complex requirements into screens people can navigate easily.',
     },
   ] satisfies Role[],
+
+  ideas: {
+    heading: 'Ideas and perspectives',
+    intro: 'Personal observations on design, technology, human behaviour and the evolving role of creativity in a digital world.',
+    // TODO(kavin): add `href` to each topic once the article is published.
+    items: [
+      { title: 'The art of making complexity feel simple', tags: ['Product design', 'UX principles'], summary: 'How structure, visual hierarchy and careful interactions help people find their way through complex products.' },
+      { title: 'What will define a great Product Designer in 2030?', tags: ['Future of design', 'Artificial intelligence'], summary: 'A look at how AI might change the skills designers need and the decisions they make.' },
+      { title: 'Designing for decisions', tags: ['UX psychology', 'Behavioural design'], summary: 'How the way we present choices can reduce uncertainty and help people decide with confidence.' },
+      { title: 'The quiet power of motion in digital products', tags: ['Motion design', 'Interaction design'], summary: 'How a subtle transition can explain where something went, confirm a change or keep an interaction feeling natural.' },
+      { title: 'Where AI ends and design judgement begins', tags: ['AI', 'Design thinking'], summary: 'Where AI helps me explore possibilities and why context, empathy and critical thinking still shape the final decision.' },
+    ] as Idea[],
+  },
 
   // TODO(kavin): these are condensed from your old posts. Paste your original
   // wording into `body` if you prefer it. The old site shows Feb 4, 2025.

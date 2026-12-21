@@ -107,7 +107,7 @@ export function GalleryLights({ count, firstStop }: { count: number; firstStop: 
           ref={(el) => {
             refs.current[k] = el;
           }}
-          color="#FFC896"
+          color="#D6C8FF"
           angle={0.5}
           penumbra={0.9}
           distance={14}
@@ -145,7 +145,7 @@ export function Installation({ project, stop, position, full }: { project: Proje
         uReveal: { value: 0 },
         uSweep: { value: -1 },
         uGlow: { value: 0.35 },
-        uLine: { value: new THREE.Color('#FFB36B') },
+        uLine: { value: new THREE.Color('#B9A4FF') },
       },
       toneMapped: false,
       side: THREE.DoubleSide,
@@ -335,7 +335,7 @@ export function Installation({ project, stop, position, full }: { project: Proje
       <mesh ref={mirrorM} material={material} position={[0, 2 * (FLOOR_Y - position[1]), 0]} scale={[1, -1, 1]}>
         <planeGeometry args={[w, h]} />
       </mesh>
-      <Label text={project.title} height={0.16} color="#C9C6BE" position={[-w / 2, -h / 2 - 0.34, 0]} />
+      <Label text={project.title} height={0.16} color="#C9C2DE" position={[-w / 2, -h / 2 - 0.34, 0]} />
       {/* gallery stand: a rear housing, a slim mast and a heavy base with a lit front edge */}
       <mesh position={[0, -h / 2 - standH / 2, -0.32]}>
         <boxGeometry args={[0.12, standH, 0.12]} />

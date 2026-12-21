@@ -172,8 +172,8 @@ function Structure({ mirrored }: { mirrored: boolean }) {
     return t;
   }, []);
   useEffect(() => () => concrete.dispose(), [concrete]);
-  const slotMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#FFB36B', toneMapped: false, side: THREE.DoubleSide }), []);
-  const lampMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#FFE2C2', toneMapped: false, side: THREE.DoubleSide }), []);
+  const slotMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#B9A4FF', toneMapped: false, side: THREE.DoubleSide }), []);
+  const lampMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#E6DEFF', toneMapped: false, side: THREE.DoubleSide }), []);
   useEffect(
     () => () => {
       slotMat.dispose();
@@ -181,8 +181,8 @@ function Structure({ mirrored }: { mirrored: boolean }) {
     },
     [slotMat, lampMat],
   );
-  const base = useMemo(() => new THREE.Color('#FFB36B'), []);
-  const warm = useMemo(() => new THREE.Color('#FFE2C2'), []);
+  const base = useMemo(() => new THREE.Color('#B9A4FF'), []);
+  const warm = useMemo(() => new THREE.Color('#E6DEFF'), []);
 
   useFrame(() => {
     const on = env.intro;
@@ -232,7 +232,7 @@ function Shafts({ full }: { full: boolean }) {
       new THREE.ShaderMaterial({
         vertexShader: shaftVert,
         fragmentShader: shaftFrag,
-        uniforms: { uColor: { value: new THREE.Color('#FFC896') }, uOpacity: { value: 0 } },
+        uniforms: { uColor: { value: new THREE.Color('#D6C8FF') }, uOpacity: { value: 0 } },
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
@@ -257,7 +257,7 @@ function Fill() {
   useFrame(() => {
     if (hemi.current) hemi.current.intensity = 0.35 + 3.2 * env.flood;
   });
-  return <hemisphereLight ref={hemi} args={['#3A4170', '#05060B', 0.35]} />;
+  return <hemisphereLight ref={hemi} args={['#3D3270', '#08060F', 0.35]} />;
 }
 
 export function Architecture({ full }: { full: boolean }) {

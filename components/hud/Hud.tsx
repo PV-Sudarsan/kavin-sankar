@@ -4,12 +4,13 @@ import { site } from '@/content/site';
 import { scrollState, useStore } from '@/lib/store';
 import { savePreference } from '@/lib/quality';
 import { blip, setSoundEnabled } from '@/lib/audio';
-import { PROJECT_STOP_START, STOP_CONTACT, STOP_EXPERIENCE, STOP_WRITING } from '@/lib/layout';
+import { PROJECT_STOP_START, STOP_ABOUT, STOP_CONTACT, STOP_EXPERIENCE, STOP_PROCESS, STOP_WRITING } from '@/lib/layout';
 
+// The name in the corner links home, so the list starts at About.
 const pages = [
-  { id: 'top', label: 'Home', from: 0, to: 0 },
-  { id: 'about', label: 'About', from: 1, to: 1 },
-  { id: 'work', label: 'Work', from: PROJECT_STOP_START, to: STOP_EXPERIENCE - 1 },
+  { id: 'about', label: 'About', from: STOP_ABOUT, to: PROJECT_STOP_START - 1 },
+  { id: 'work', label: 'Work', from: PROJECT_STOP_START, to: STOP_PROCESS - 1 },
+  { id: 'process', label: 'Process', from: STOP_PROCESS, to: STOP_PROCESS },
   { id: 'experience', label: 'Experience', from: STOP_EXPERIENCE, to: STOP_EXPERIENCE },
   { id: 'writing', label: 'Writing', from: STOP_WRITING, to: STOP_WRITING },
   { id: 'contact', label: 'Contact', from: STOP_CONTACT, to: STOP_CONTACT },
@@ -23,8 +24,8 @@ export function Hud() {
   const setSound = useStore((s) => s.setSound);
   const setMode = useStore((s) => s.setMode);
   const bar = useRef<HTMLDivElement>(null);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  useEffect(() => setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'), []);
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+  useEffect(() => setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'), []);
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);

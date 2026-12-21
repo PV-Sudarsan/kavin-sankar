@@ -7,16 +7,16 @@ import type { Project, Role } from '@/content/site';
  */
 
 export const palette = {
-  ink: '#07080F',
-  haze: '#1A1D2E',
-  amber: '#FFB36B',
-  rim: '#6F8BFF',
-  paper: '#F2F0EB',
-  muted: '#9A9CB0',
-  wireBg: '#0B0D16',
-  wire: '#3B4060',
-  wireFill: '#22263D',
-  glass: '#10121E',
+  ink: '#08060F',
+  haze: '#1A1530',
+  glow: '#B9A4FF',
+  rim: '#7B5CFF',
+  paper: '#EEEAF8',
+  muted: '#A49CC0',
+  wireBg: '#0D0A18',
+  wire: '#43386A',
+  wireFill: '#251E3D',
+  glass: '#120F20',
 };
 
 export function fontFamily(kind: 'display' | 'body') {
@@ -117,6 +117,13 @@ export const SCREEN = {
   mobile: { w: 560, h: 1160 },
 };
 
+/** The banner line on each generated phone screen, until real screenshots replace it. */
+const BANNER: Record<string, string> = {
+  'nuixora-customer': 'Your next step',
+  'nuixora-caregiver': 'Book a caregiver',
+  zymoro: 'Book a service',
+};
+
 export function drawScreen(ctx: CanvasRenderingContext2D, p: Project, wire: boolean) {
   const { w, h } = SCREEN[p.kind];
   const c = p.palette;
@@ -152,7 +159,7 @@ export function drawScreen(ctx: CanvasRenderingContext2D, p: Project, wire: bool
       const last = words(ctx, p.title, 64, 240, 560, 76);
       ctx.fillStyle = dark ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.55)';
       ctx.font = `400 24px ${body}`;
-      words(ctx, p.type + ' crafted in ' + p.tool + '.', 64, last + 60, 520, 34);
+      words(ctx, p.headline, 64, last + 60, 520, 34);
       fillRR(ctx, 64, 540, 200, 64, 32, c.primary);
       ctx.fillStyle = isDark(c.primary) ? '#fff' : c.ink;
       ctx.font = `600 22px ${body}`;
@@ -189,7 +196,7 @@ export function drawScreen(ctx: CanvasRenderingContext2D, p: Project, wire: bool
     if (!wire) {
       ctx.fillStyle = '#ffffff';
       ctx.font = `700 34px ${display}`;
-      ctx.fillText(p.slug === 'abc-health' ? 'Book a check-up' : p.slug === 'data-center' ? 'Team overview' : 'New arrivals', 72, 420);
+      ctx.fillText(BANNER[p.slug] ?? 'Get started', 72, 420);
       fillRR(ctx, 72, 470, 150, 50, 25, '#ffffff');
       ctx.fillStyle = c.ink;
       ctx.font = `600 20px ${body}`;
@@ -282,7 +289,7 @@ export function drawRole(r: Role, index: number) {
   const ctx = c.getContext('2d')!;
   fillRR(ctx, 0, 0, w, h, 40, 'rgba(14,16,27,0.94)');
   strokeRR(ctx, 2, 2, w - 4, h - 4, 38, 'rgba(255,255,255,0.12)', 3);
-  ctx.fillStyle = palette.amber;
+  ctx.fillStyle = palette.glow;
   ctx.font = `600 34px ${fontFamily('body')}`;
   ctx.fillText(r.period, 56, 100);
   ctx.fillStyle = palette.paper;
@@ -312,5 +319,98 @@ export function drawDoc(title: string, date: string) {
   ctx.font = `700 62px ${fontFamily('display')}`;
   const y = words(ctx, title, 56, 180, w - 112, 64);
   for (let i = 0; i < 9; i++) textLine(ctx, 56, y + 80 + i * 44, i % 4 === 3 ? 320 : w - 112, 14, false, '#DAD7CF');
+  return c;
+}
+
+/** Simple line glyphs for the service banners, one per service, drawn in lavender. */
+function glyph(ctx: CanvasRenderingContext2D, kind: number, x: number, y: number, s: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = palette.glow;
+  ctx.fillStyle = palette.glow;
+  ctx.lineWidth = 5;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  switch (kind) {
+    case 0: // product design: two overlapping frames
+      ctx.strokeRect(0, s * 0.25, s * 0.7, s * 0.7);
+      ctx.strokeRect(s * 0.3, 0, s * 0.7, s * 0.7);
+      break;
+    case 1: // research: a lens
+      ctx.arc(s * 0.42, s * 0.42, s * 0.32, 0, Math.PI * 2);
+      ctx.moveTo(s * 0.66, s * 0.66);
+      ctx.lineTo(s, s);
+      ctx.stroke();
+      break;
+    case 2: // web and mobile: a screen and a phone
+      ctx.strokeRect(0, s * 0.1, s * 0.75, s * 0.52);
+      rr(ctx, s * 0.66, s * 0.34, s * 0.32, s * 0.62, 8);
+      ctx.stroke();
+      break;
+    case 3: // motion: an arc with its path
+      ctx.arc(s * 0.5, s * 0.9, s * 0.62, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+      [0.12, 0.5, 0.88].forEach((t, i) => {
+        ctx.beginPath();
+        ctx.arc(s * t, s * (i === 1 ? 0.28 : 0.52), 7 + i * 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      break;
+    case 4: // design systems: a grid of components
+      for (let i = 0; i < 4; i++) ctx.strokeRect((i % 2) * s * 0.55, Math.floor(i / 2) * s * 0.55, s * 0.42, s * 0.42);
+      break;
+    default: // AI-assisted: a four-point spark
+      ctx.moveTo(s * 0.5, 0);
+      ctx.quadraticCurveTo(s * 0.56, s * 0.44, s, s * 0.5);
+      ctx.quadraticCurveTo(s * 0.56, s * 0.56, s * 0.5, s);
+      ctx.quadraticCurveTo(s * 0.44, s * 0.56, 0, s * 0.5);
+      ctx.quadraticCurveTo(s * 0.44, s * 0.44, s * 0.5, 0);
+      ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** A service banner: glyph, title and the description, on a deep violet field. */
+export function drawService(title: string, body: string, index: number) {
+  const w = 640,
+    h = 1000;
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d')!;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#1B1433');
+  g.addColorStop(1, '#0B0815');
+  fillRR(ctx, 0, 0, w, h, 26, '#0B0815');
+  ctx.fillStyle = g;
+  rr(ctx, 0, 0, w, h, 26);
+  ctx.fill();
+  strokeRR(ctx, 6, 6, w - 12, h - 12, 22, 'rgba(185,164,255,0.35)', 2);
+  glyph(ctx, index, 64, 90, 120);
+  ctx.fillStyle = palette.paper;
+  ctx.font = `800 76px ${fontFamily('display')}`;
+  const y = words(ctx, title.toUpperCase(), 64, 340, w - 128, 74);
+  ctx.fillStyle = palette.muted;
+  ctx.font = `400 30px ${fontFamily('body')}`;
+  words(ctx, body, 64, y + 70, w - 128, 44);
+  return c;
+}
+
+/** A process step card: its number in the sequence, the step and its line. */
+export function drawStep(n: number, title: string, line: string) {
+  const w = 560,
+    h = 700;
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d')!;
+  fillRR(ctx, 0, 0, w, h, 24, 'rgba(14,11,26,0.92)');
+  strokeRR(ctx, 4, 4, w - 8, h - 8, 22, 'rgba(185,164,255,0.45)', 2);
+  ctx.fillStyle = palette.glow;
+  ctx.font = `800 150px ${fontFamily('display')}`;
+  ctx.fillText(String(n).padStart(2, '0'), 52, 200);
+  ctx.fillStyle = palette.paper;
+  ctx.font = `800 84px ${fontFamily('display')}`;
+  ctx.fillText(title.toUpperCase(), 52, 330);
+  ctx.fillStyle = palette.muted;
+  ctx.font = `400 34px ${fontFamily('body')}`;
+  words(ctx, line, 52, 410, w - 104, 48);
   return c;
 }

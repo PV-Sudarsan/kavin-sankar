@@ -13,7 +13,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = site.projects.find((x) => x.slug === slug);
-  return p ? { title: p.title, description: `${p.title}: ${p.type}, designed in ${p.tool} by ${site.name}.` } : {};
+  return p ? { title: p.title, description: `${p.title}: ${p.headline} ${p.summary}` } : {};
 }
 
 /** A project's case study as its own page: for direct links, sharing and search. */

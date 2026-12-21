@@ -15,19 +15,23 @@ export function CaseStudyBody({ project, headingId, headingLevel = 'h1' }: { pro
         <H id={headingId} className="case-title">
           {project.title}
         </H>
+        <p className="case-headline">{project.headline}</p>
+        <p className="case-summary">{project.summary}</p>
         <dl className="case-facts">
           <div>
-            <dt>Project</dt>
-            <dd>{project.type}</dd>
+            <dt>Focus</dt>
+            <dd>{project.tags.join(', ')}</dd>
           </div>
           <div>
             <dt>Platform</dt>
             <dd>{project.kind === 'web' ? 'Web' : 'Mobile'}</dd>
           </div>
-          <div>
-            <dt>Designed in</dt>
-            <dd>{project.tool}</dd>
-          </div>
+          {project.tool ? (
+            <div>
+              <dt>Designed in</dt>
+              <dd>{project.tool}</dd>
+            </div>
+          ) : null}
         </dl>
       </header>
       <figure className="case-hero">
@@ -53,12 +57,14 @@ export function CaseStudyBody({ project, headingId, headingLevel = 'h1' }: { pro
           ))}
         </div>
       ) : null}
-      <p className="case-cta">
-        <a className="btn btn-primary" href={project.href} target="_blank" rel="noopener noreferrer">
-          {project.hrefLabel}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      </p>
+      {project.href ? (
+        <p className="case-cta">
+          <a className="btn btn-primary" href={project.href} target="_blank" rel="noopener noreferrer">
+            {project.hrefLabel}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      ) : null}
     </article>
   );
 }
